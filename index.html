@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>IB CS practice questions</title>
+<meta name="claude:search" content="A practice page for IB Computer Science students. Each question shows its marks and curriculum section, and students try an answer before clicking to reveal the mark scheme. Looks like a clean exam paper with reveal buttons. Currently covers AI model evaluation (confusion matrix, precision, recall) and linear regression.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#fff;--surface:#f6f5f1;--text:#1f1f1d;--muted:#5f5e5a;--line:#d6d4cc;--accent:#0f6e56;--accent-bg:#e1f5ee;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b1b19;--surface:#262624;--text:#eeede8;--muted:#b4b2a9;--line:#444441;--accent:#5dcaa5;--accent-bg:#04342c}}
+:root[data-theme="dark"]{--bg:#1b1b19;--surface:#262624;--text:#eeede8;--muted:#b4b2a9;--line:#444441;--accent:#5dcaa5;--accent-bg:#04342c}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:720px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:24px;font-weight:600;margin:0 0 4px}
+h2{font-size:19px;font-weight:600;margin:0}
+.sub{color:var(--muted);margin:0 0 20px;font-size:14px}
+.sec{margin:32px 0 0}
+.sechead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin:0 0 4px}
+.topic{font-size:14px;color:var(--muted);font-weight:600}
+.stem{background:var(--surface);border-left:4px solid var(--accent);padding:14px 16px;margin:8px 0 16px}
+.q{border:1px solid var(--line);border-radius:8px;padding:16px;margin:0 0 16px}
+.qhead{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.qtext{margin:0}
+.marks{flex-shrink:0;font-size:13px;font-weight:600;background:var(--accent-bg);color:var(--accent);padding:2px 10px;border-radius:99px;white-space:nowrap}
+button{font:inherit;font-size:14px;cursor:pointer;border:1px solid var(--accent);background:transparent;color:var(--accent);border-radius:6px;padding:8px 14px;margin-top:12px;min-height:40px}
+button:hover{background:var(--accent-bg)}
+.ms{margin-top:12px;padding:12px 14px;background:var(--surface);border-radius:6px}
+.ms[hidden]{display:none}
+.ms h3{margin:0 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:600}
+.ms p{margin:0 0 8px}
+.ms p:last-child{margin-bottom:0}
+.m{font-weight:600;color:var(--accent);white-space:nowrap}
+.note{color:var(--muted);font-style:italic}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 4px}
+.bar button{margin-top:0}
+</style>
+</head>
+<body>
+<main>
+<h1>IB CS practice questions</h1>
+<p class="sub" id="sub"></p>
+<div class="bar"><button id="all">Reveal all mark schemes</button><button id="none">Hide all</button></div>
+<div id="root"></div>
+</main>
+<script>
+var questions=[
+{n:1,topic:"A4.3.3",
+stem:"A large company uses an AI-powered cybersecurity monitoring system. The system continuously analyzes network traffic, login attempts, file transfers, and employee activity. For every activity, the model predicts whether it is: Normal activity or Potential cyberattack.",
+parts:[
+{label:"(a)",text:"Describe how a confusion matrix can be used to evaluate the model’s performance.",marks:4,scheme:[
+{t:"A confusion matrix compares the model’s output, i.e. predicted classifications, against the actual ground-truth outcomes across all monitored events in a test data set, by splitting them into 4 categories.",m:2},
+{t:"Assume a cyber-attack is a positive event and normal traffic is a negative event for the model.",note:true},
+{t:"Correct predictions: True Positive and True Negative. Incorrect predictions: False Positive and False Negative."},
+{t:"A false positive is a false alarm, whereas a false negative is a missed cyber attack. The confusion matrix helps to count these 2 types of incorrect predictions separately.",m:2}]},
+{label:"(b)",text:"Explain why accuracy alone may not be sufficient when evaluating the model if attacks are rare.",marks:2,scheme:[
+{t:"If most of the monitored network events are normal, a model could achieve very high accuracy simply by predicting “normal” for ALL events.",m:1},
+{t:"This high accuracy could hide the fact that many actual attacks are being missed.",m:1}]},
+{label:"(c)",text:"Define precision and recall in the context of this system.",marks:2,scheme:[
+{t:"Precision: the proportion of the model’s positive predictions (predicted cyberattacks, i.e. TP + FP) that are actually positive (cyberattacks, TP). Formula: TP / (TP + FP)",m:1},
+{t:"Recall: the proportion of actual positive cases (cyberattacks, i.e. TP + FN) in the dataset that are caught (“recalled”) by the model (TP). Formula: TP / (TP + FN)",m:1}]},
+{label:"(d)",text:"Explain why a high recall value may be particularly important in this scenario.",marks:2,scheme:[
+{t:"High recall means that most of the actual cyberattacks are detected by the system.",m:1},
+{t:"This is important because failing to detect an actual attack (i.e. a false negative) could lead to data being stolen or a security breach.",m:1}]}
+]},
+{n:2,topic:"A4.3.1",
+stem:"A video streaming service uses linear regression to predict the number of viewing hours a subscriber will watch each month.",
+parts:[
+{label:"(a)",text:"State the assumption made about the relationship between independent variables and the dependent variable in linear regression.",marks:2,scheme:[
+{t:"The assumption is a straight-line relationship (y = mx + c) between the independent variable (x = daily logins) and the dependent variable (y = monthly viewing hours).",m:1},
+{t:"Increasing x by one unit changes y by a fixed amount, m (or draw the diagram).",m:1}]},
+{label:"(b)",text:"Describe one suitable method for evaluating the predictive accuracy of the model.",marks:2,scheme:[
+{t:"Identify one of MAE, MSE, RMSE, MAPE, R-Squared and explain.",note:true},
+{t:"E.g. First, the difference between predicted and actual viewing hours is calculated for each data point in the test data set, called the error e.",m:1},
+{t:"RMSE squares the errors, finds the mean and takes the square root, such that large errors are penalized much more.",m:1}]},
+{label:"(c)",text:"Describe a data cleaning step that is essential for the linear regression model to be effective in this scenario.",marks:2,scheme:[
+{t:"Removing outliers (draw diagram), e.g. a user falls asleep watching a program and does not turn it off, leading to abnormally high viewing hours.",m:1},
+{t:"Needs to be removed because otherwise it will skew the linear regression line.",m:1}]}
+]},
+{n:3,topic:"A4.2.2",
+stem:"A hospital is developing a machine learning system to prioritize patients for specialist appointments. The original dataset contains the following features: Age, Number of prior hospital visits, Insurance provider, Distance from hospital and Average wait time.",
+parts:[
+{label:"(a)",text:"Outline why using Insurance Provider as an input feature could introduce bias into the model, even if income is not explicitly included.",marks:2,scheme:[
+{t:"Even without an income column, insurance provider can still act as a stand-in (proxy) for money and background.",note:true},
+{t:"Different insurance plans correlate with jobs, income, or neighborhoods (like government/state plans vs. pricey private ones), so the model can end up ranking lower-income patients lower.",m:1},
+{t:"If past scheduling favored certain insurers (maybe because hospitals got paid more or had better networks for them), the AI just copies that unfair pattern instead of looking at who actually needs a doctor first.",m:1}]},
+{label:"(b)",text:"Define the term embedded method for feature selection.",marks:2,scheme:[
+{t:"Embedded methods perform feature selection as part of model training itself, rather than as a separate preprocessing step.",m:1},
+{t:"The learning algorithm simultaneously fits its parameters and ranks or penalizes features based on how much they reduce training error, e.g. a decision tree model splits on informative features.",m:1}]},
+{label:"(c)",text:"Explain one reason why engineers might perform manual feature selection to remove Insurance Provider before using an embedded method.",marks:2,scheme:[
+{t:"To prevent proxy bias / manually enforce fairness or comply with ethics rules.",m:1},
+{t:"If there is a potential for bias due to Insurance Provider, an embedded feature selection method will not penalize it, so it needs to be removed manually.",m:1}]},
+{label:"(d)",text:"Explain one advantage of using an embedded feature-selection method instead of manual feature selection.",marks:2,scheme:[
+{t:"It automatically evaluates feature importance based on actual predictive performance during training,",m:1},
+{t:"rather than relying on human intuition or guesswork that is not scalable and prone to errors.",m:1}]}
+]},
+{n:4,topic:"A4.3.7",
+stem:"A logistics company uses a genetic algorithm to optimize daily delivery routes for hundreds of delivery vehicles.",
+parts:[
+{label:"(a)",text:"Define the term population in the context of a genetic algorithm for the above scenario.",marks:2,scheme:[
+{t:"The population is the set of candidate solutions (chromosomes/individuals) evaluated together in each generation.",m:1},
+{t:"Here, a collection of complete daily delivery-route schedules across the company’s fleet.",m:1}]},
+{label:"(b)",text:"Suggest a suitable fitness function for this delivery-route problem and explain why it would be effective.",marks:2,scheme:[
+{t:"A suitable fitness function minimizes a weighted total cost of a candidate route plan (or maximizes its inverse, 1 / Cost), where Cost can be a combination of distance, delay in deliveries, fuel usage etc.",m:1},
+{t:"Candidate routes with higher costs, e.g. longer distance, and therefore lower fitness, will have a lower chance of being selected as parents to create the next generation of offspring candidate solutions. So the algorithm will move towards candidate routes that lead to the lowest costs (i.e. shortest distance).",m:1}]},
+{label:"(c)",text:"Outline the role of crossover in the genetic algorithm.",marks:2,scheme:[
+{t:"In a genetic algorithm, crossover (recombination) combines two or more selected parent solutions to produce offspring for the next generation,",m:1},
+{t:"mixing existing partial solutions to explore new regions of the search space.",m:1}]},
+{label:"(d)",text:"Outline how mutation contributes to finding better solutions.",marks:2,scheme:[
+{t:"In a genetic algorithm, mutation introduces small, random changes to an offspring’s solution,",m:1},
+{t:"helping the search escape local optima and discover improvements that crossover alone cannot reach.",m:1}]}
+]},
+{n:5,topic:"A4.3.6",
+stem:"A warehouse robot uses reinforcement learning to learn efficient routes between storage shelves and packing stations.",
+parts:[
+{label:"(a)",text:"Identify the agent, state, action and environment in this scenario.",marks:4,scheme:[
+{t:"Agent: warehouse robot.",m:1},
+{t:"State: the robot’s current situation at a given moment (pick at least 1), e.g. its location/coordinates on the warehouse floor; orientation; battery level; whether it is carrying an item; nearby obstacle/shelf positions.",m:1},
+{t:"Action: any movement or choice of task the robot can take from its current state, e.g. move forward, turn left/right, stop/wait, or pick up/drop off a package.",m:1},
+{t:"Environment: the warehouse floor and everything that is out of the control of the agent, e.g. shelves, charging station etc.",m:1}]},
+{label:"(b)",text:"Explain why the robot must balance exploration and exploitation while learning.",marks:3,scheme:[
+{t:"Exploitation is following known, high-reward routes to deliver packages efficiently using current knowledge.",m:1},
+{t:"Exploration is trying new, untested aisles/routes to discover shorter paths or avoid congestion.",m:1},
+{t:"Relying too much on exploitation traps the robot in a suboptimal route, while exploring too much wastes time and battery on inefficient detours.",m:1}]},
+{label:"(c)",text:"State what could happen if the robot uses only exploitation.",marks:1,scheme:[
+{t:"It could get stuck repeating a suboptimal route, missing shorter, faster paths it has never tried, OR fail to adapt if the warehouse layout changes (such as a newly blocked aisle or a relocated shelf).",m:1}]}
+]},
+{n:6,topic:"",
+stem:"A music streaming service wants to group users according to their listening habits. The dataset contains information such as average listening time, preferred genres, number of playlists, and frequency of app use.",
+parts:[
+{label:"(a)",text:"Define clustering.",marks:2,scheme:[
+{t:"Clustering is a machine learning technique that partitions/groups data points into subsets (clusters)",m:1},
+{t:"so that items within the same cluster are more similar to each other than to items in other clusters.",m:1}]},
+{label:"(b)",text:"Explain why clustering is considered an unsupervised learning technique.",marks:2,scheme:[
+{t:"Clustering is unsupervised because the algorithm learns patterns from unlabeled data",m:1},
+{t:"with no predefined target labels or “correct” group assignments.",m:1}]},
+{label:"(c)",text:"Describe one way the streaming service could use the clusters generated by the algorithm.",marks:2,scheme:[
+{t:"Pick one: 1 mark for identifying the use, 1 mark for the explanation.",note:true},
+{t:"Targeted recommendations / curated playlists: the streaming app shows music that the individual’s cluster is likely to listen to."},
+{t:"Targeted ads, membership retention offers, or A/B testing: show relevant ads or offers to each cluster."}]},
+{label:"(d)",text:"The developers at a music streaming service are considering hierarchical clustering and K-means clustering to group users based on listening habits. For each clustering technique, describe one advantage and one disadvantage in this scenario.",marks:4,scheme:[
+{t:"Hierarchical clustering: builds a nested tree (dendrogram) of user clusters by merging or splitting groups.",note:true},
+{t:"Advantage: no preset k (number of clusters) and supports multiple granularity levels.",m:1},
+{t:"Disadvantage: high time/memory cost; poor scalability for large user bases.",m:1},
+{t:"K-means clustering: partitions users into k groups around iteratively updated centroids.",note:true},
+{t:"Advantage: fast and scalable for large datasets.",m:1},
+{t:"Disadvantage: requires choosing k upfront; sensitive to outliers and initialization.",m:1}]}
+]}
+];
+function sum(a){return a.reduce(function(s,p){return s+p.marks},0)}
+var grand=questions.reduce(function(s,q){return s+sum(q.parts)},0);
+document.getElementById("sub").textContent="Try each question on paper first, then reveal the mark scheme to check. Total: "+grand+" marks.";
+var root=document.getElementById("root");
+questions.forEach(function(q,qi){
+var s=document.createElement("section");s.className="sec";
+var h='<div class="sechead"><h2>Question '+q.n+'</h2><span class="topic">'+(q.topic?'Curriculum section: '+q.topic+' · ':'')+sum(q.parts)+' marks</span></div>';
+h+='<div class="stem">'+q.stem+'</div>';
+q.parts.forEach(function(p,pi){
+var id="ms"+qi+"-"+pi;
+h+='<div class="q"><div class="qhead"><p class="qtext"><b>'+p.label+'</b> '+p.text+'</p><span class="marks">['+p.marks+']</span></div>';
+h+='<button aria-expanded="false" aria-controls="'+id+'" data-id="'+id+'">Reveal mark scheme</button>';
+h+='<div class="ms" id="'+id+'" hidden><h3>Mark scheme</h3>';
+p.scheme.forEach(function(x){h+='<p'+(x.note?' class="note"':'')+'>'+x.t+(x.m?' <span class="m">('+x.m+')</span>':'')+'</p>'});
+h+='</div></div>';
+});
+s.innerHTML=h;root.appendChild(s);
+});
+function setState(btn,show){
+var ms=document.getElementById(btn.getAttribute("data-id"));
+ms.hidden=!show;btn.setAttribute("aria-expanded",show?"true":"false");
+btn.textContent=show?"Hide mark scheme":"Reveal mark scheme";
+}
+var btns=root.querySelectorAll("button");
+btns.forEach(function(b){b.addEventListener("click",function(){setState(b,document.getElementById(b.getAttribute("data-id")).hidden)})});
+document.getElementById("all").addEventListener("click",function(){btns.forEach(function(b){setState(b,true)})});
+document.getElementById("none").addEventListener("click",function(){btns.forEach(function(b){setState(b,false)})});
+</script>
+</body>
+</html>
